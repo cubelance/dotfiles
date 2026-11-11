@@ -1,0 +1,106 @@
+
+@import url("../../.cache/wal/colors-waybar.css");
+
+* {
+    border: none;
+    border-radius: 10px;
+    font-family: "Symbols Nerd Font Mono", "Inter", "Helvetica", sans-serif;
+    font-size: 14px;
+    font-weight:500;
+
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+background: transparent;
+}
+
+window#waybar > box {
+background-color: black;
+color: #b2bab1;
+border-radius: 12px;
+border: none;
+} 
+
+tooltip {
+  background: @color1;
+  border: 1px solid @color0;
+}
+tooltip label {
+  color: @color0;
+  font-weight:400;
+}
+
+#workspaces {
+    margin:0 0 0 3px;
+}
+
+#workspaces button {
+    padding: 3px 1px 3px 1px;
+    margin: 3px;
+    background: @color8;
+    color: @color0;
+    border-radius: 15px;
+    transition: all 250ms ease-in-out;
+
+}
+
+#workspaces button.active {
+    min-width: 50px;
+    border-radius:100px;
+    background: @color1;
+    color: @color0
+}
+
+#clock {
+    margin: 3px;
+    padding: 3px 7px 3px 7px;
+    background: @color1;
+    color: @color0;
+    font-weight: 700;
+    border-radius: 15px;
+}
+
+#custom-weather {
+    margin: 3px;
+    padding: 3px;
+    border-radius: 15px;
+    background: @color1;
+    color: @color0;
+}
+
+#pulseaudio {
+    margin: 3px;
+    padding: 3px 7px 3px 7px;
+    background: @color1;
+    color: @color0;
+}
+
+#network {
+    margin:3px;
+    padding: 3px 7px 3px 7px;
+    background: @color1;
+    color: @color0
+}
+
+#battery {
+    margin: 3px;
+    padding: 3px 7px 3px 7px;
+    background: @color1;
+    color: @color0
+}
+
+#battery.charging {
+    background-color: #F8B46E;
+    color: #442C00;
+}
+
+#custom-power {
+    margin: 3px 7px 3px 3px;
+    padding: 3px 7px 3px 7px;
+    border-radius: 15px;
+    background: @color1;
+    color: @color0
+}

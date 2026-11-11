@@ -1,0 +1,19 @@
+* {
+    /* Standard Matugen Material You output */
+    primary: {{colors.primary.default.hex}};
+    primary-container: {{colors.primary_container.default.hex}};
+    surface: {{colors.surface.default.hex}};
+    surface-container: {{colors.surface_container_high.default.hex}};
+    on-surface: {{colors.on_surface.default.hex}};
+    on-surface-variant: {{colors.on_surface_variant.default.hex}};
+
+    /* --- Aliases mapped for rounded-template.rasi --- */
+    bg0:     @surface;           /* Window main background */
+    bg1:     @surface-container; /* Element / search bar background */
+    bg2:     @primary-container; /* Hovered background */
+    bg3:     @primary;           /* Selected accent color */
+    fg0:     @on-surface;         /* Primary text */
+    fg1:     @on-surface;         /* Main element text */
+    fg2:     @on-surface-variant; /* Muted text / placeholders */
+    fg3:     @on-surface-variant; /* Extra text */
+}

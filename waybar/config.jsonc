@@ -1,0 +1,68 @@
+{
+    "layer": "top",
+    "margin-top": 10,
+    "width": 1340,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock","custom/weather"],
+    "modules-right": ["pulseaudio","network","battery","custom/power"],
+    "reload_style_on_change": true,
+    "sway/window": {
+        "max-length": 50
+    },
+    "battery": {
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% {icon} ",
+    "format-icons": {
+        "default":["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "charging":["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂋"]
+    }},
+    "clock": {
+        "format-alt": "{:%a, %d. %b  %H:%M}",
+        "tooltip": false
+    },
+    "custom/weather": {
+    "class": "weather",
+    "tooltip": false,
+    "exec": "(curl -s --connect-timeout 3 'wttr.in/Wiry?format=%C|%t')",
+    "format": "{}",
+    "signal": 5,
+    "interval": 3600
+  },
+    "custom/power": {
+    "format": "⏻",
+    "on-click": "systemctl poweroff",
+    "tooltip": false
+    },
+    "pulseaudio": {
+	"format": "{volume}% <span font_desc=\"Material Symbols Rounded 12\" rise= \"-3072\">{icon}</span>",
+	"format-bluetooth": "{volume}% {icon}",
+    "format-muted": "{volume}%",
+	"format-icons": {
+		"alsa_output.pci-0000_00_1f.3.analog-stereo": "",
+		"alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
+        "default": ["volume_mute","volume_down","volume_up"]
+
+	},
+	"scroll-step": 1,
+	"on-click": "pavucontrol"
+    },
+    "network": {
+	"format": "{ifname}",
+	"format-wifi": "{essid} ",
+	"format-ethernet": "",
+	"format-disconnected": "󰖪",
+	"tooltip-format": "{ifname}",
+	"tooltip-format-wifi": "{signalStrength}% ",
+	"tooltip-format-ethernet": "Ethernet ",
+	"tooltip-format-disconnected": "Disconnected",
+	"max-length": 30
+    },   
+    "hyprland/workspaces": {
+    "format": "{name}",
+    "persistent-workspaces": {
+            "*": 5
+    }
+}
+}
+
+
