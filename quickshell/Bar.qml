@@ -16,16 +16,20 @@ Scope {
         left: true
         right: true
       }
-      margins.top: 8
-      margins.left: 8
-      margins.right: 8
+      margins {
+        top: 8
+        left: 8
+        right: 8
+      }
       implicitHeight: 30
       Rectangle {
   
         anchors.fill: parent
         color: Colors.md3.background
         radius: 10
-        
+        RowLayout  {
+          spacing: 40
+          anchors.fill: parent
         WorkspaceWidget {   
         }
         ClockWidget {
@@ -34,6 +38,7 @@ Scope {
           
         }
         BatteryWidget {
+        }
         }
       }
     }

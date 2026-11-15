@@ -1,28 +1,18 @@
+import QtQuick
 import Quickshell
 import Quickshell.Networking
-import Quickshell.Hyprland
-import QtQuick
 
 Rectangle {
-  id: root
+  property real percentage: UPower.displayDevice.percentage * 100
+  property real timeFull: UPower.displayDevice.timeToFull
+  property real timeEmpty: UPower.displayDevice.timeToEmpty
+  property real charging: UPower.displayDevice.state
+
   anchors.verticalCenter: parent.verticalCenter
   anchors.right: parent.right
-  anchors.rightMargin: 60
+  anchors.rightMargin: 5
   color: Colors.md3.primary
-  width: 150
+  width: 50
   height:25
   radius: 10
-  property string networkName: {
-    for (let i = 0; i < Networking.devices.length; i++) {
-      if (device.activeConnection) {
-        return device.activeConnection.id;
-      }
-    }
-    return "Disconnected";
-  } 
-  Text {
-    anchors.centerIn: parent
-    text: root.networkName
-  }
 }
-
