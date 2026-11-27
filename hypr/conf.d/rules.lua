@@ -48,3 +48,19 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+    match = { class = "kitty" },
+    opacity = "0.9 override 0.5 override 0.8 override",
+})
+
+hl.window_rule({
+    match = { class = "Metrolist" },
+    workspace = "special:magic"
+})
+
+hl.window_rule({
+    match = { class = "com.gabm.satty"},
+    float = true,
+    size = {"700","500"}
+})

@@ -3,16 +3,19 @@ import Quickshell
 import Quickshell.Networking
 
 Rectangle {
-  property real percentage: UPower.displayDevice.percentage * 100
-  property real timeFull: UPower.displayDevice.timeToFull
-  property real timeEmpty: UPower.displayDevice.timeToEmpty
-  property real charging: UPower.displayDevice.state
-
+  readonly property string a: Networking.devices.name
   anchors.verticalCenter: parent.verticalCenter
   anchors.right: parent.right
-  anchors.rightMargin: 5
-  color: Colors.md3.primary
-  width: 50
-  height:25
+  anchors.rightMargin: 75
+  color: Colors.md3.background
+  width: 150
+  height:30
   radius: 10
+  Row {
+    anchors.centerIn: parent
+    Text {
+      anchors.centerIn: parent
+      text: a
+    }
+  }
 }

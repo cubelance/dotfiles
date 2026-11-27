@@ -23,9 +23,8 @@ Scope {
       }
       implicitHeight: 30
       Rectangle {
-  
         anchors.fill: parent
-        color: Colors.md3.background
+        color: "transparent"
         radius: 10
         RowLayout  {
           spacing: 40
@@ -35,7 +34,6 @@ Scope {
         ClockWidget {
         }
         NetworkWidget {
-          
         }
         BatteryWidget {
         }

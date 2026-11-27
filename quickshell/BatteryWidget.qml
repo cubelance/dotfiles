@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Services.UPower
 
 Rectangle {
-  property real percentage: UPower.displayDevice.percentage * 100
+  property real percentage: Math.round(UPower.displayDevice.percentage * 100)
   property real timeFull: UPower.displayDevice.timeToFull
   property real timeEmpty: UPower.displayDevice.timeToEmpty
   property real charging: UPower.displayDevice.state
@@ -11,14 +11,13 @@ Rectangle {
   anchors.verticalCenter: parent.verticalCenter
   anchors.right: parent.right
   anchors.rightMargin: 5
-  color: Colors.md3.primary
-  width: 50
-  height:25
+  color: Colors.md3.background
+  width: 60
+  height: 30
   radius: 10
   
   Row {
     anchors.centerIn: parent
-    anchors.margins: 10
   Image {
     id: icon
     width: 20
@@ -50,6 +49,8 @@ Rectangle {
   Text {
     id: battery
     text: percentage + "%"
+    font.pixelSize: 14
+    color: Colors.md3.on_background
   }
   }
   MouseArea {
@@ -58,11 +59,9 @@ Rectangle {
     property real isCharging: charging == 1 ? timeFull : timeEmpty
     onEntered: {
       battery.text = isCharging
-      icon.source = ""
     }
     onExited: {
       battery.text = percentage + "%"
-      icon.source = "icons/wifi.png"
     }
   }
 }
