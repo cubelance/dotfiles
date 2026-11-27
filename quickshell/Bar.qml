@@ -37,6 +37,8 @@ Scope {
         }
         BatteryWidget {
         }
+        PowerWidget {
+        }
         }
       }
     }
