@@ -1,0 +1,31 @@
+import QtQuick
+import Quickshell
+import Quickshell.Services.Mpris
+
+Rectangle {
+
+    readonly property list<MprisPlayer> playerList: Mpris.players.values
+    property MprisPlayer selectedPlayer: playerList.length > 0 ? playerList[activeIndex] : null
+    readonly property MprisPlayer activePlayer: selectedPlayer
+    property int activeIndex: 0
+    property string playerName: selectedPlayer?.identity ?? ""
+
+    onPlayerListChanged: {
+        if (playerName !== "") {
+            const index = playerList.findIndex(item => item.identity === playerName);
+            activeIndex = index !== -1 ? index : 0;
+        } else {
+            activeIndex = 0;
+        }
+    }
+
+    height: 30
+    width: 150
+    color: Colors.md3.background
+    radius: 10
+    Text {
+        anchors.centerIn: parent
+        color: Colors.md3.on_background
+        text: activePlayer.trackTitle
+    }
+}

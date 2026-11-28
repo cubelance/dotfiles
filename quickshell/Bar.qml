@@ -22,25 +22,30 @@ Scope {
         right: 8
       }
       implicitHeight: 30
-      Rectangle {
-        anchors.fill: parent
-        color: "transparent"
-        radius: 10
-        RowLayout  {
-          spacing: 40
+      RowLayout  {
+          spacing: 10
           anchors.fill: parent
-        WorkspaceWidget {   
+          Launcher {
+            Layout.leftMargin: 5
+          }
+          WorkspaceWidget {
+          }
+          MediaWidget{}
+          Item { Layout.fillWidth: true }
+          ClockWidget {
+            anchors.centerIn: parent
+          }
+          Item { 
+            Layout.fillWidth: true
+          }
+          NetworkWidget {
+          }
+          BatteryWidget {
+          }
+          PowerWidget {
+            Layout.rightMargin: 5
+          }
         }
-        ClockWidget {
-        }
-        NetworkWidget {
-        }
-        BatteryWidget {
-        }
-        PowerWidget {
-        }
-        }
-      }
     }
   }
 }

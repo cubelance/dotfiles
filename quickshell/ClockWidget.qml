@@ -1,7 +1,6 @@
 import QtQuick
 
 Rectangle {
-  anchors.centerIn: parent
   color: Colors.md3.background
   width: 75 
   height:30

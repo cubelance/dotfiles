@@ -4,13 +4,20 @@ import Quickshell.Services.UPower
 
 Rectangle {
   property real percentage: Math.round(UPower.displayDevice.percentage * 100)
-  property real timeFull: UPower.displayDevice.timeToFull
-  property real timeEmpty: UPower.displayDevice.timeToEmpty
+  property real timeHoursFull: Math.floor(UPower.displayDevice.timeToFull / 3600)
+  property real timeMinutesFull: Math.floor((UPower.displayDevice.timeToFull % 3600) / 60)
+  property string timeFull: {
+    if(timeHoursFull != 0) return timeHoursFull + "h " + timeMinutesFull + "m"
+    return timeMinutesFull + "m"
+    }
+  property real timeHoursEmpty: Math.floor(UPower.displayDevice.timeToEmpty / 3600)
+  property real timeMinutesEmpty: Math.floor((UPower.displayDevice.timeToEmpty % 3600) / 60)
+  property string timeEmpty: {
+    if(timeHoursEmpty != 0) return timeHoursEmpty + "h " + timeMinutesEmpty + "m"
+    return timeMinutesEmpty + "m"
+    }
   property real charging: UPower.displayDevice.state
 
-  anchors.verticalCenter: parent.verticalCenter
-  anchors.right: parent.right
-  anchors.rightMargin: 5
   color: Colors.md3.background
   width: 60
   height: 30
@@ -56,7 +63,7 @@ Rectangle {
   MouseArea {
     anchors.fill: parent
     hoverEnabled: true
-    property real isCharging: charging == 1 ? timeFull : timeEmpty
+    property string isCharging: charging == 1 ? timeFull : timeEmpty
     onEntered: {
       battery.text = isCharging
     }

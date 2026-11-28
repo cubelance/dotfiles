@@ -6,8 +6,6 @@ Rectangle {
     color: Colors.md3.background
     width: 30
     radius: 10
-    anchors.right: parent.right
-    anchors.rightMargin: 300
     Image {
         anchors.centerIn: parent
         width: 20

@@ -7,9 +7,6 @@ Rectangle {
   color: Colors.md3.background
   width: 160
   height: 30
-  anchors.left: parent.left
-  anchors.leftMargin: 10
-  anchors.verticalCenter: parent.verticalCenter
   radius: 10
   RowLayout {
   anchors.centerIn: parent
