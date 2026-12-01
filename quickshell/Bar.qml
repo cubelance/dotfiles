@@ -30,7 +30,7 @@ Scope {
           }
           WorkspaceWidget {
           }
-          MediaWidget{}
+
           Item { Layout.fillWidth: true }
           ClockWidget {
             anchors.centerIn: parent

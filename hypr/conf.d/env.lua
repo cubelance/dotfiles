@@ -14,5 +14,5 @@ hl.env("XDG_MENU_PREFIX", "arch-")
 -- Force Dolphin to read theme catalogs from qt6ct / kvantum
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("HYPRCURSOR_THEME", "catppuccin-mocha-peach-cursors")
-hl.env("XCURSOR_THEME","catppuccin-mocha-peach-cursors")
+hl.env("HYPRCURSOR_THEME", "Bibata-Material-Apricot")
+hl.env("XCURSOR_THEME","Bibata-Material-Apricot")

@@ -11,7 +11,7 @@ hl.monitor({
   
 hl.monitor({
     output = "HDMI-A-1",
-    mode = "preferred",
+    mode = "1366x768@60",
     position = "auto",
     scale = 1,
     mirror = "eDP-1"

@@ -52,14 +52,20 @@ Rectangle {
        return "icons/battery_full.png"
     }
   }
-    }
+}
   Text {
     id: battery
     text: percentage + "%"
     font.pixelSize: 14
     color: Colors.md3.on_background
   }
-  }
+ }
+ Timer {
+	 interval: 60000
+	 repeat: true
+	 running: true
+	 onTriggered: battery.text = percentage + "%"
+ }
   MouseArea {
     anchors.fill: parent
     hoverEnabled: true
