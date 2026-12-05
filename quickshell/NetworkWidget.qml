@@ -3,7 +3,8 @@ import Quickshell
 import Quickshell.Networking
 
 Rectangle {
-  readonly property var activeNetwork: {
+      id: root
+      readonly property var activeNetwork: {
       const devices = Networking.devices?.values ?? [];
       for (const dev of devices) {
           const found = dev?.networks?.values?.find(n => n.connected);
@@ -12,16 +13,31 @@ Rectangle {
       return null;
   }
   property string networkName: activeNetwork.name
-  color: Colors.md3.background
-  width: 150
-  height:30
+  color: Colors.md3.secondary_container
+  width: 160
+  height: 24
   radius: 10
   Row {
-    anchors.fill: parent
+    anchors.centerIn: parent
+    ColoredIcon {
+      anchors.verticalCenter: root.verticalCenter	    
+      implicitHeight: 18
+      implicitWidth: 18
+      source: {
+	      if(networkName != "") return "icons/wifi_on.svg"
+	      return "icons/wifi_off.svg"
+      }      
+      color: Colors.md3.on_secondary_container
+    }
+    Item {
+	    implicitWidth: 5
+	    implicitHeight: 5
+    }
     Text {
-      anchors.centerIn: parent
+      font.pixelSize: 14
+      font.family: "Google Sans"
       text: networkName
-      color: Colors.md3.on_background
+      color: Colors.md3.on_secondary_container
     }
   }
 }

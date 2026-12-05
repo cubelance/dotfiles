@@ -2,15 +2,16 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 Rectangle {
-    height: 30
-    color: Colors.md3.background
-    width: 30
-    radius: 10
-    Image {
-        anchors.centerIn: parent
-        width: 20
-        height: 20
-        source: "icons/power.png" 
+    height: 24
+    width: 24
+    color: "transparent"
+    ColoredIcon {
+	id: icon    
+	implicitHeight: 18
+	implicitWidth: 18
+	anchors.centerIn: parent
+	source: "icons/power.svg"
+	color: Colors.md3.on_surface_variant
     }
     Process {
     id: pwrProc
@@ -18,7 +19,14 @@ Rectangle {
     running: false
     }
     MouseArea {
-        anchors.fill: parent
-        onClicked: pwrProc.running = true
+	hoverEnabled: true    
+	anchors.fill: parent
+	onClicked: pwrProc.running = true
+	onEntered: {
+        icon.color = Colors.md3.on_error
+}
+	onExited: {
+        icon.color = Colors.md3.on_surface_variant
+	}
     }
 }

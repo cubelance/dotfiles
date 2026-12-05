@@ -1,16 +1,18 @@
 import QtQuick
 
 Rectangle {
-  color: Colors.md3.background
-  width: 75 
-  height:30
+  anchors.verticalCenter: parent.verticalCenter	
+  color: Colors.md3.secondary_container
+  width: 60 
+  height: 24
   radius: 10
 
   Text {
     text: Time.time
     anchors.centerIn:parent
     font.pixelSize: 14
-    color: Colors.md3.on_background
+    font.bold: true
+    color: Colors.md3.on_secondary_container
   }
 }
 

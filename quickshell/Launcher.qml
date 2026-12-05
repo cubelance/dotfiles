@@ -3,15 +3,13 @@ import Quickshell
 import Quickshell.Io
 
 Rectangle {
-    height: 30
-    width: 30
-    radius: 10
-    color: Colors.md3.background
-    Image {
-        anchors.centerIn: parent
-        height: 20
-        width: 20
-        source: "icons/launcher.png"
+    height: 24
+    width: 24
+    color: "transparent"
+    ColoredIcon {
+        anchors.centerIn: parent	
+	source: "icons/logo.svg"
+	color: Colors.md3.primary
     }
     Process {
         id: lchProc

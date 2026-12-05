@@ -1,11 +1,11 @@
 * {
     /* Standard Matugen Material You output */
-    primary: #ffb59c;
-    primary-container: #723520;
-    surface: #1a110f;
-    surface-container: #322825;
-    on-surface: #f1dfd9;
-    on-surface-variant: #d8c2bb;
+    primary: #a9c7ff;
+    primary-container: #00468b;
+    surface: #0f131c;
+    surface-container: #252a33;
+    on-surface: #dee2ef;
+    on-surface-variant: #c2c6d2;
 
     /* --- Aliases mapped for rounded-template.rasi --- */
     bg0:     @surface;           /* Window main background */

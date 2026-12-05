@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
+import QtQuick.Controls.Basic
 
 Rectangle {
   property real percentage: Math.round(UPower.displayDevice.percentage * 100)
@@ -18,46 +19,68 @@ Rectangle {
     }
   property real charging: UPower.displayDevice.state
 
-  color: Colors.md3.background
+    color: {	    
+      if (charging == 1) return Colors.md3.tertiary_container
+      if (charging == 2) { 
+	if (percentage <= 20) return Colors.md3.error_container
+	return Colors.md3.secondary_container
+        }
+        return Colors.md3.secondary_container
+    }
   width: 60
-  height: 30
+  height: 24
   radius: 10
   
   Row {
     anchors.centerIn: parent
-  Image {
+  ColoredIcon {
     id: icon
-    width: 20
-    height: 20
+    color: {	    
+    if (charging == 1) return Colors.md3.on_tertiary_container
+    if (charging == 2) { 
+	if (percentage <= 20) return Colors.md3.on_error_container
+	return Colors.md3.on_secondary_container
+        }
+    return Colors.md3.on_secondary_container
+    }
     source: {
-    if (!percentage) return "icons/battery_unknown.png"
+    if (!percentage) return "icons/battery_unknown.svg"
     if (charging == 1) {
-      if (percentage <= 10) return "icons/battery_plus.png" 
-       if (percentage <= 20) return "icons/battery_charging_20.png"
-       if (percentage <= 30) return "icons/battery_charging_30.png"
-       if (percentage <= 50) return "icons/battery_charging_50.png"
-       if (percentage <= 60) return "icons/battery_charging_60.png"
-       if (percentage <= 80) return "icons/battery_charging_80.png"
-       if (percentage <= 90) return "icons/battery_charging_90.png"
-       return "icons/battery_charging_full"
+      if (percentage <= 10) return "icons/battery_plus.svg" 
+       if (percentage <= 20) return "icons/battery_charging_20.svg"
+       if (percentage <= 30) return "icons/battery_charging_30.svg"
+       if (percentage <= 50) return "icons/battery_charging_50.svg"
+       if (percentage <= 60) return "icons/battery_charging_60.svg"
+       if (percentage <= 80) return "icons/battery_charging_80.svg"
+       if (percentage <= 90) return "icons/battery_charging_90.svg"
+       return "icons/battery_charging_full.svg"
     }
     if (charging == 2) {
-       if (percentage <= 10) return "icons/battery_alert.png"
-       if (percentage <= 20) return "icons/battery_0_bar.png"
-       if (percentage <= 30) return "icons/battery_1_bar.png"
-       if (percentage <= 50) return "icons/battery_2_bar.png"
-       if (percentage <= 60) return "icons/battery_3_bar.png"
-       if (percentage <= 80) return "icons/battery_4_bar.png"
-       if (percentage <= 90) return "icons/battery_5_bar.png"
-       return "icons/battery_full.png"
+       if (percentage <= 10) return "icons/battery_alert.svg"
+       if (percentage <= 20) return "icons/battery_0_bar.svg"
+       if (percentage <= 30) return "icons/battery_1_bar.svg"
+       if (percentage <= 50) return "icons/battery_2_bar.svg"
+       if (percentage <= 60) return "icons/battery_3_bar.svg"
+       if (percentage <= 80) return "icons/battery_4_bar.svg"
+       if (percentage <= 90) return "icons/battery_5_bar.svg"
+       return "icons/battery_full.svg"
     }
   }
 }
   Text {
     id: battery
+    anchors.verticalCenter: parent.verticalCenter
     text: percentage + "%"
     font.pixelSize: 14
-    color: Colors.md3.on_background
+    font.family: "Google Sans"
+    color: {	    
+    if (charging == 1) return Colors.md3.on_tertiary_container
+    if (charging == 2) { 
+	if (percentage <= 20) return Colors.md3.on_error_container
+	return Colors.md3.on_secondary_container
+        }
+    return Colors.md3.on_secondary_container
+    }
   }
  }
  Timer {

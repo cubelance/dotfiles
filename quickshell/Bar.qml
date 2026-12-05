@@ -21,12 +21,16 @@ Scope {
         left: 8
         right: 8
       }
-      implicitHeight: 30
+      implicitHeight: 34
+      Rectangle {
+	      anchors.fill: parent
+	      color: Colors.md3.background
+	      radius: 30
       RowLayout  {
           spacing: 10
           anchors.fill: parent
           Launcher {
-            Layout.leftMargin: 5
+            Layout.leftMargin: 15
           }
           WorkspaceWidget {
           }
@@ -43,9 +47,10 @@ Scope {
           BatteryWidget {
           }
           PowerWidget {
-            Layout.rightMargin: 5
+            Layout.rightMargin: 10
           }
-        }
+  	}
+      }
     }
   }
 }
