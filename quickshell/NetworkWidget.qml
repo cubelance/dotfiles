@@ -5,22 +5,32 @@ import Quickshell.Networking
 Rectangle {
       id: root
       readonly property var activeNetwork: {
-      const devices = Networking.devices?.values ?? [];
-      for (const dev of devices) {
-          const found = dev?.networks?.values?.find(n => n.connected);
+      let devices = Networking.devices?.values ?? [];
+      for (let dev of devices) {
+          let found = dev?.networks?.values?.find(n => n.connected);
           if (found) return found;
       }
-      return null;
+      return "";
   }
-  property string networkName: activeNetwork.name
+  property string networkName: {
+	  if(activeNetwork == 0) return "";
+	  return activeNetwork.name;
+  }
+ readonly property string activeNetworkLength: {
+	 let txt = networkName;
+	 return txt.length;
+  }
+  readonly property real itemLength: {
+	if(networkName == "") return 0;
+	return 5;
+}
   color: Colors.md3.secondary_container
-  width: 160
+  implicitWidth: activeNetworkLength * 9 + 25
   height: 24
   radius: 10
   Row {
     anchors.centerIn: parent
-    ColoredIcon {
-      anchors.verticalCenter: root.verticalCenter	    
+    ColoredIcon {	    
       implicitHeight: 18
       implicitWidth: 18
       source: {
@@ -30,10 +40,11 @@ Rectangle {
       color: Colors.md3.on_secondary_container
     }
     Item {
-	    implicitWidth: 5
-	    implicitHeight: 5
+	implicitHeight: itemLength
+	implicitWidth: itemLength
     }
     Text {
+      id: text
       font.pixelSize: 14
       font.family: "Google Sans"
       text: networkName
